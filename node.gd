@@ -83,9 +83,12 @@ func invert(p: Array) -> Array:
 
 func make_m_perm() -> Array:
 	var p: Array = range(54)
-	var face = [46, 49, 52,  1, 4, 7, 19, 22, 25, 28, 31, 34]
-	for i in range(12):
+	var face = [0, 46, 2,  3, 49, 5, 6, 52, 8] + [18, 1, 20, 21, 4, 23, 24, 7, 26] + [27, 19, 29, 30, 22, 32, 33, 25, 35] + [45, 28, 47, 48, 31, 50, 51, 34, 53]
+	for i in range(9):
 		p[1 + i] = face[i]
+		p[19 + i] = face[i]
+		p[28 + i] = face[i]
+		p[36 + i] = face[i]
 		#up recives from back
 		p[1] = 46
 		p[4] = 49
