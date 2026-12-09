@@ -4,9 +4,17 @@ var stickers: Array = []
 
 func _ready():
 	reset()
+	var solved = stickers.duplicate()
+	var r = make_r_perm()
 	var u = make_u_perm()
-	apply_move(u)
-	print(stickers)
+	var r_inv = invert(r)
+	var u_inv = invert(u)
+	for i in range(6):
+		apply_move(r)
+		apply_move(u)
+		apply_move(r_inv)
+		apply_move(u_inv)
+	print(stickers == solved)
 
 func reset():
 	stickers = []
@@ -31,3 +39,49 @@ func make_u_perm() -> Array:
 		p[36 + i] = 18 + i
 		p[18 + i] = 9 + i
 	return p
+
+func make_r_perm() -> Array:
+	var p: Array = range(54)
+	
+	var face = [15, 12, 9, 16, 13, 10, 17, 14, 11]
+	for i in range(9):
+		p[9 + i] = face[i]
+		#up recives from front
+		p[2] = 20
+		p[5] = 23
+		p[8] = 26
+		#back recives from up
+		p[51] = 2
+		p[48] = 5
+		p[45] = 8
+		#Down recives from back
+		p[29] = 51
+		p[32] = 48
+		p[35] = 45
+		#and front recives from down
+		p[20] = 29
+		p[23] = 32
+		p[26] = 35
+	return p
+
+func make_f_perm() -> Array:
+	var p: Array = range(54)
+	var face = [24, 21, 18, 25, 22, 19, 26, 23, 20]
+	for i in range(9):
+		p[18 + i] = face[i]
+		
+	return p
+
+func make_b_perm() -> Array:
+	var p: Array = range(54)
+	var face = [51, 48, 45, 52, 49, 46, 53, 50, 47]
+	for i in range(9):
+		p[45 + i] = face[i]
+		
+	return p
+
+func invert(p: Array) -> Array:
+	var inv: Array = range(54)
+	for i in range(54):
+		inv[p[i]] = i
+	return inv
