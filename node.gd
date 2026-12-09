@@ -5,16 +5,11 @@ var stickers: Array = []
 func _ready():
 	reset()
 	var solved = stickers.duplicate()
-	var r = make_r_perm()
-	var u = make_u_perm()
-	var r_inv = invert(r)
-	var u_inv = invert(u)
-	for i in range(6):
-		apply_move(r)
-		apply_move(u)
-		apply_move(r_inv)
-		apply_move(u_inv)
+	var m = make_m_perm()
+	for i in range(4):
+		apply_move(m)
 	print(stickers == solved)
+
 
 func reset():
 	stickers = []
@@ -85,3 +80,28 @@ func invert(p: Array) -> Array:
 	for i in range(54):
 		inv[p[i]] = i
 	return inv
+
+func make_m_perm() -> Array:
+	var p: Array = range(54)
+	var face = [46, 49, 52,  1, 4, 7, 19, 22, 25, 28, 31, 34]
+	for i in range(12):
+		p[1 + i] = face[i]
+		#up recives from back
+		p[1] = 46
+		p[4] = 49
+		p[7] = 52
+		#back recives from down
+		p[46] = 28
+		p[49] = 31
+		p[52] = 34
+		#Down recives from front
+		p[28] = 46
+		p[31] = 49
+		p[34] = 52
+		#and front recives from up
+		p[19] = 1
+		p[22] = 4
+		p[25] = 7
+		
+	return p 
+#okey this did not work, will fix tmr ig, idk why middle move is weird I will see. as of now the test is false.
