@@ -75,6 +75,14 @@ func make_b_perm() -> Array:
 		
 	return p
 
+func make_l_perm() -> Array:
+	var p: Array = range(54)
+	var face = [42, 39, 36, 43, 40, 37, 44, 41, 38]
+	for i in range(9):
+		p[36 + i] = face[i]
+		
+	return p 
+ 
 func invert(p: Array) -> Array:
 	var inv: Array = range(54)
 	for i in range(54):
@@ -83,28 +91,19 @@ func invert(p: Array) -> Array:
 
 func make_m_perm() -> Array:
 	var p: Array = range(54)
-	var face = [0, 46, 2,  3, 49, 5, 6, 52, 8] + [18, 1, 20, 21, 4, 23, 24, 7, 26] + [27, 19, 29, 30, 22, 32, 33, 25, 35] + [45, 28, 47, 48, 31, 50, 51, 34, 53]
-	for i in range(9):
-		p[1 + i] = face[i]
-		p[19 + i] = face[i]
-		p[28 + i] = face[i]
-		p[36 + i] = face[i]
-		#up recives from back
-		p[1] = 46
-		p[4] = 49
-		p[7] = 52
-		#back recives from down
-		p[46] = 28
-		p[49] = 31
-		p[52] = 34
-		#Down recives from front
-		p[28] = 46
-		p[31] = 49
-		p[34] = 52
-		#and front recives from up
-		p[19] = 1
-		p[22] = 4
-		p[25] = 7
-		
-	return p 
+
+	for i in range(3):
+		var offset = i * 3
+
+		var up = 1 + offset
+		var front = 19 + offset
+		var down = 28 + offset
+		var back = 52 - offset
+
+		p[up] = back
+		p[front] = up
+		p[down] = front
+		p[back] = down
+
+	return p
 #okey this did not work, will fix tmr ig, idk why middle move is weird I will see. as of now the test is false.
