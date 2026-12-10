@@ -123,9 +123,9 @@ func make_e_perm() -> Array:
 		var offset = i * 3
 
 		var right = 12 + offset
-		var back = 48 + offset
-		var left = 39 + offset
-		var front = 21 - offset
+		var back = 48 - offset
+		var left = 39 - offset
+		var front = 21 + offset
 
 		p[front] = left
 		p[right] = front
