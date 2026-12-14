@@ -26,9 +26,8 @@ environment = SubResource("Environment_mmfo6")
 transform = Transform3D(0.86278564, -0.4378365, 0.25278494, 4.0967546e-08, 0.4999999, 0.8660255, -0.50557, -0.7471943, 0.43139276, 1.815247, 4.3804426, 3.7738342)
 shadow_enabled = true
 
-[node name="Node3D2" type="Node3D" parent="." unique_id=608948773]
+[node name="Node3D2" type="Node3D" parent="." unique_id=608948773 groups=["Rubiks_cube"]]
 script = ExtResource("3_l6ao3")
-turn_duration = null
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D2" unique_id=557752562 groups=["Rubiks_cube"]]
 mesh = SubResource("BoxMesh_yfesc")
