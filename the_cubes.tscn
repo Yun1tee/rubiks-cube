@@ -1,6 +1,146 @@
 [gd_scene format=3 uid="uid://bnbcq3fchgpb3"]
 
 [ext_resource type="Script" uid="uid://7sc8nhipn6if" path="res://node3d.gd" id="1_ri68r"]
+[ext_resource type="Script" uid="uid://b1swvica83qn4" path="res://node_3d_2.gd" id="3_l6ao3"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_l6ao3"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_2vdwy"]
+sky_material = SubResource("ProceduralSkyMaterial_l6ao3")
+
+[sub_resource type="Environment" id="Environment_mmfo6"]
+background_mode = 2
+sky = SubResource("Sky_2vdwy")
+
+[sub_resource type="BoxMesh" id="BoxMesh_yfesc"]
 
 [node name="The cubes" type="Node3D" unique_id=1197305914]
 script = ExtResource("1_ri68r")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1117529877]
+environment = SubResource("Environment_mmfo6")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1739732838]
+transform = Transform3D(0.86278564, -0.4378365, 0.25278494, 4.0967546e-08, 0.4999999, 0.8660255, -0.50557, -0.7471943, 0.43139276, 1.815247, 4.3804426, 3.7738342)
+shadow_enabled = true
+
+[node name="Node3D2" type="Node3D" parent="." unique_id=608948773]
+script = ExtResource("3_l6ao3")
+turn_duration = null
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D2" unique_id=557752562 groups=["Rubiks_cube"]]
+mesh = SubResource("BoxMesh_yfesc")
+
+[node name="MeshInstance3D-Bottom1" type="MeshInstance3D" parent="Node3D2" unique_id=964197100 groups=["Rubiks_cube"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, -1.1, -1.1)
+mesh = SubResource("BoxMesh_yfesc")
+
+[node name="MeshInstance3D-Bottom2" type="MeshInstance3D" parent="Node3D2" unique_id=647521709 groups=["Rubiks_cube"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1, -1.1)
+mesh = SubResource("BoxMesh_yfesc")
+
+[node name="MeshInstance3D-Bottom3" type="MeshInstance3D" parent="Node3D2" unique_id=855550992 groups=["Rubiks_cube"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, -1.1, -1.1)
+mesh = SubResource("BoxMesh_yfesc")
+
+[node name="MeshInstance3D-Bottom4" type="MeshInstance3D" parent="Node3D2" unique_id=1731883155 groups=["Rubiks_cube"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, -1.1, 0)
+mesh = SubResource("BoxMesh_yfesc")
+
+[node name="MeshInstance3D-Bottom5" type="MeshInstance3D" parent="Node3D2" unique_id=1484201406 groups=["Rubiks_cube"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1, 0)
+mesh = SubResource("BoxMesh_yfesc")
+
+[node name="MeshInstance3D-Bottom6" type="MeshInstance3D" parent="Node3D2" unique_id=1862334495 groups=["Rubiks_cube"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, -1.1, 0)
+mesh = SubResource("BoxMesh_yfesc")
+
+[node name="MeshInstance3D-Bottom7" type="MeshInstance3D" parent="Node3D2" unique_id=131157913 groups=["Rubiks_cube"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, -1.1, 1.1)
+mesh = SubResource("BoxMesh_yfesc")
+
+[node name="MeshInstance3D-Bottom8" type="MeshInstance3D" parent="Node3D2" unique_id=553129481 groups=["Rubiks_cube"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1, 1.1)
+mesh = SubResource("BoxMesh_yfesc")
+
+[node name="MeshInstance3D-Bottom9" type="MeshInstance3D" parent="Node3D2" unique_id=1136658333 groups=["Rubiks_cube"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, -1.1, 1.1)
+mesh = SubResource("BoxMesh_yfesc")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D2" unique_id=1282711175 groups=["Rubiks_cube"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+mesh = SubResource("BoxMesh_yfesc")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Node3D2" unique_id=1363389492 groups=["Rubiks_cube"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.1)
+mesh = SubResource("BoxMesh_yfesc")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Node3D2" unique_id=1089319895 groups=["Rubiks_cube"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.1)
+mesh = SubResource("BoxMesh_yfesc")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Node3D2" unique_id=1402157362 groups=["Rubiks_cube"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -1.1)
+mesh = SubResource("BoxMesh_yfesc")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Node3D2" unique_id=1599564367 groups=["Rubiks_cube"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, 0)
+mesh = SubResource("BoxMesh_yfesc")
+
+[node name="MeshInstance3D13" type="MeshInstance3D" parent="Node3D2" unique_id=1080841012 groups=["Rubiks_cube"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0, 0)
+mesh = SubResource("BoxMesh_yfesc")
+
+[node name="MeshInstance3D15" type="MeshInstance3D" parent="Node3D2" unique_id=87165801 groups=["Rubiks_cube"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0, 1.1)
+mesh = SubResource("BoxMesh_yfesc")
+
+[node name="MeshInstance3D19" type="MeshInstance3D" parent="Node3D2" unique_id=1873041711 groups=["Rubiks_cube"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 1.1, 1.1)
+mesh = SubResource("BoxMesh_yfesc")
+
+[node name="MeshInstance3D17" type="MeshInstance3D" parent="Node3D2" unique_id=632248348 groups=["Rubiks_cube"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0, -1.1)
+mesh = SubResource("BoxMesh_yfesc")
+
+[node name="MeshInstance3D20" type="MeshInstance3D" parent="Node3D2" unique_id=1628239944 groups=["Rubiks_cube"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 1.1, -1.1)
+mesh = SubResource("BoxMesh_yfesc")
+
+[node name="MeshInstance3D14" type="MeshInstance3D" parent="Node3D2" unique_id=479721689 groups=["Rubiks_cube"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 1.1, 0)
+mesh = SubResource("BoxMesh_yfesc")
+
+[node name="MeshInstance3D12" type="MeshInstance3D" parent="Node3D2" unique_id=1721470656 groups=["Rubiks_cube"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, 1.1)
+mesh = SubResource("BoxMesh_yfesc")
+
+[node name="MeshInstance3D24" type="MeshInstance3D" parent="Node3D2" unique_id=1657320382 groups=["Rubiks_cube"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 1.1, 1.1)
+mesh = SubResource("BoxMesh_yfesc")
+
+[node name="MeshInstance3D22" type="MeshInstance3D" parent="Node3D2" unique_id=320226326 groups=["Rubiks_cube"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, -1.1)
+mesh = SubResource("BoxMesh_yfesc")
+
+[node name="MeshInstance3D25" type="MeshInstance3D" parent="Node3D2" unique_id=1592714583 groups=["Rubiks_cube"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 1.1, -1.1)
+mesh = SubResource("BoxMesh_yfesc")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Node3D2" unique_id=783826689 groups=["Rubiks_cube"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 1.1, 0)
+mesh = SubResource("BoxMesh_yfesc")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Node3D2" unique_id=189224391 groups=["Rubiks_cube"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 1.1)
+mesh = SubResource("BoxMesh_yfesc")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=429267145]
+transform = Transform3D(0.9033353, -0.2066411, 0.37587872, 0, 0.87630665, 0.4817537, -0.42893514, -0.4351851, 0.79159874, 2.1189861, 2.354, 4.8899918)
+h_offset = 0.305
+v_offset = 0.085
+fov = 79.3
+near = 0.03
+far = 4009.2
