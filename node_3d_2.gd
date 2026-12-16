@@ -53,7 +53,7 @@ func _turn_right_face_x(degrees: float) -> void:
 	
 	for node in get_tree().get_nodes_in_group(&"Rubiks_cube"):
 		var cube := node as Node3D
-		if cube != null and cube.get_parent() == container and _is_in_right_face(cube.position):
+		if cube != null and absf(cube.global_position.x - right_x) <= position_tolerance:
 			target_cubes.append(cube)
 
 	if target_cubes.is_empty():
@@ -61,13 +61,16 @@ func _turn_right_face_x(degrees: float) -> void:
 	
 	_is_turning = true
 	
+	var world_parent := get_tree().current_scene
 	var pivot := Node3D.new()
-	container.add_child(pivot)
-	pivot.position = Vector3(right_x, 0.0, 0.0)
+	world_parent.add_child(pivot)
+	pivot.global_transform = Transform3D(Basis.IDENTITY, Vector3(right_x, 0.0, 0.0))
 	
 	for cube in target_cubes:
 		var old_xform := cube.global_transform
-		container.remove_child(cube)
+		var p := cube.get_parent()
+		if p != null:
+			p.remove_child(cube)
 		pivot.add_child(cube)
 		cube.global_transform = old_xform
 	
